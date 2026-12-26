@@ -118,7 +118,12 @@ public class MainActivity extends Activity {
         boolean wifi=caps!=null&&caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI);
         info.addView(text("Wi-Fi   ·   "+(wifi?"Подключён":"Не подключён"),14,muted,false));
         BluetoothAdapter bt=BluetoothAdapter.getDefaultAdapter();
-        info.addView(text("Bluetooth   ·   "+(bt!=null&&bt.isEnabled()?"Включён":"Выключен"),14,muted,false));
+        String btState = "Нет адаптера";
+        if (bt != null) {
+            try { btState = bt.isEnabled() ? "Включён" : "Выключен"; }
+            catch (SecurityException ignored) { btState = "Нужно разрешение Android"; }
+        }
+        info.addView(text("Bluetooth   ·   "+btState,14,muted,false));
         AudioManager am=(AudioManager)getSystemService(AUDIO_SERVICE); boolean headset=false;
         if(am!=null) for(AudioDeviceInfo dev:am.getDevices(AudioManager.GET_DEVICES_OUTPUTS))
             if(dev.getType()==AudioDeviceInfo.TYPE_WIRED_HEADPHONES||dev.getType()==AudioDeviceInfo.TYPE_WIRED_HEADSET||dev.getType()==AudioDeviceInfo.TYPE_BLUETOOTH_A2DP||dev.getType()==AudioDeviceInfo.TYPE_BLE_HEADSET) headset=true;
