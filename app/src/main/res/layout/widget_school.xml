@@ -1,0 +1,9 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+ android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical"
+ android:padding="14dp" android:background="@drawable/widget_bg">
+ <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="SCHOOL  •  DEVICE + SCHEDULE" android:textColor="#AEB3C0" android:textSize="10sp" android:letterSpacing=".12"/>
+ <TextView android:id="@+id/day" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="ПОНЕДЕЛЬНИК" android:textColor="#FFFFFF" android:textStyle="bold" android:textSize="17sp" android:paddingTop="5dp"/>
+ <TextView android:id="@+id/next" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Текущий урок" android:textColor="#FFFFFF" android:textSize="14sp" android:paddingTop="7dp"/>
+ <TextView android:id="@+id/lessons" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:text="Расписание" android:textColor="#C7CAD2" android:textSize="11sp" android:lineSpacingExtra="3dp" android:paddingTop="6dp"/>
+ <TextView android:id="@+id/footer" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Батарея 85%  •  Wi-Fi" android:textColor="#AEB3C0" android:textSize="11sp"/>
+</LinearLayout>
